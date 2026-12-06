@@ -238,3 +238,20 @@ void PrintFrequencies(Dictionary<string, int> frequencies)
         Console.WriteLine($"{entry.Key}: {entry.Value}");
     }
 }
+Console.Write("Введите частоту(от 1 до 100): ");
+string input = Console.ReadLine();
+int limit = int.Parse(input);
+int CountFrequentWords(Dictionary<string, int> frequencies, int limit)
+{
+    int count = 0;
+    foreach (KeyValuePair<string, int> item in frequencies)
+    {
+        if (item.Value >= limit)
+        {
+            count++;
+        }
+    }
+    return count;
+}
+int result = CountFrequentWords(frequencies, limit);
+Console.WriteLine($"Количество слов с частотой не меньше {limit}: {result}");
